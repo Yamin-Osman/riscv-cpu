@@ -15,7 +15,7 @@ module tb();
             
             #1
 
-            if (out != expected) begin
+            if (out !== expected) begin
                 $display("FAIL, OP = %h, A = %h, B = %h GOT = %h, EXPECTED = %h", alu_op, x, y, out, expected);
                 errors = errors + 1;
             end
