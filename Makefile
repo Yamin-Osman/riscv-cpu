@@ -1,8 +1,13 @@
-sim: rtl/counter.v tb/tb_counter.v
-	iverilog -o sim rtl/counter.v tb/tb_counter.v
+.PHONY: test clean
 
-test: sim
-	vvp sim
+test:
+	iverilog -o sim rtl/counter.v tb/tb_counter.v && vvp sim
+	iverilog -o sim rtl/alu.v tb/tb_alu.v && vvp sim
+	iverilog -o sim rtl/regfile.v tb/tb_regfile.v && vvp sim
+	iverilog -o sim rtl/immgen.v tb/tb_immgen.v && vvp sim
+	iverilog -o sim rtl/pc.v tb/tb_pc.v && vvp sim
+	iverilog -o sim rtl/imem.v tb/tb_imem.v && vvp sim
+	iverilog -o sim rtl/dmem.v tb/tb_dmem.v && vvp sim
 
 clean:
 	rm -f *.vcd sim
