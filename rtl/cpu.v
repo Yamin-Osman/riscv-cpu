@@ -31,13 +31,16 @@ module cpu(input clk, input reset);
     wire [31:0] imm;
     wire [31:0] alu_out;
     wire [31:0] rdata;
+    wire [31:0] load_out;
 
     control control_unit(.opcode(opcode), .funct3(funct3), .funct7(funct7), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op), .mem_write(mem_write), .mem_to_reg(mem_to_reg));
     
     immgen immgen_unit(.instr(instr), .imm_src(imm_src), .imm(imm));
 
+    load load_unit(.word(rdata), .offset(alu_out[1:0]), .funct3(funct3), .out(load_out));
+
     wire [31:0]alu_b = alu_src ? imm : rd2;
-    wire [31:0]result = mem_to_reg ? rdata : alu_out;
+    wire [31:0]result = mem_to_reg ? load_out : alu_out;
 
     alu alu_unit(.alu_op(alu_op), .a(rd1), .b(alu_b), .out(alu_out));
 
