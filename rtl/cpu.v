@@ -1,0 +1,41 @@
+`default_nettype none
+
+module cpu(input clk, input reset);
+
+    wire [31:0] pc;
+    wire [31:0] pc_plus4;
+    wire [31:0] instr;
+
+    pc pc_unit(.clk(clk), .reset(reset), .pc_src(1'b0), .target(32'd0), .pc(pc), .pc_plus4(pc_plus4));
+    imem #(.HEXFILE("tb/cpu_test.hex")) imem_unit(.addr(pc), .instr(instr));
+
+    // instruction wires
+    wire [6:0] opcode = instr[6:0];    
+    wire [4:0] rd = instr[11:7];    
+    wire [2:0] funct3 = instr[14:12];    
+    wire [4:0] rs1 = instr[19:15];    
+    wire [4:0] rs2 = instr[24:20];    
+    wire [6:0] funct7 = instr[31:25];
+
+    // control wires
+    wire reg_write;
+    wire alu_src;
+    wire [2:0] imm_src;
+    wire [3:0] alu_op;
+
+    // data wires
+    wire [31:0] rd1;
+    wire [31:0] rd2;
+    wire [31:0] imm;
+    wire [31:0] alu_out;
+
+    control control_unit(.opcode(opcode), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op));
+
+    regfile regfile_unit(.clk(clk), .we(reg_write), .wd(alu_out), .rs1(rs1), .rs2(rs2), .rd(rd), .rd1(rd1), .rd2(rd2));
+
+    immgen immgen_unit(.instr(instr), .imm_src(imm_src), .imm(imm));
+
+    wire [31:0]alu_b = alu_src ? imm : rd2;
+
+    alu alu_unit(.alu_op(alu_op), .a(rd1), .b(alu_b), .out(alu_out));
+endmodule

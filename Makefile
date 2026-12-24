@@ -8,6 +8,7 @@ test:
 	iverilog -o sim rtl/pc.v tb/tb_pc.v && vvp sim
 	iverilog -o sim rtl/imem.v tb/tb_imem.v && vvp sim
 	iverilog -o sim rtl/dmem.v tb/tb_dmem.v && vvp sim
+	iverilog -Wall -o sim rtl/cpu.v rtl/control.v rtl/pc.v rtl/imem.v rtl/regfile.v rtl/immgen.v rtl/alu.v tb/tb_cpu.v && vvp sim
 
 clean:
 	rm -f *.vcd sim
