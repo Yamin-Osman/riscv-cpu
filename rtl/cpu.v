@@ -29,7 +29,7 @@ module cpu(input clk, input reset);
     wire [31:0] imm;
     wire [31:0] alu_out;
 
-    control control_unit(.opcode(opcode), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op));
+    control control_unit(.opcode(opcode), .funct3(funct3), .funct7(funct7), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op));
 
     regfile regfile_unit(.clk(clk), .we(reg_write), .wd(alu_out), .rs1(rs1), .rs2(rs2), .rd(rd), .rd1(rd1), .rd2(rd2));
 
