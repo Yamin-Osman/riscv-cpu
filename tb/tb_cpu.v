@@ -21,7 +21,7 @@ module tb();
         reset = 1;
         @(negedge clk);
         reset = 0;
-        repeat (16) @(negedge clk);
+        repeat (25) @(negedge clk);
         check(4'h6, 20);
         check(4'h7, 22);
         check(4'h5, 42);
@@ -36,7 +36,16 @@ module tb();
         check(5'd19, 32'hFFFFFFFF);
         check(5'd20, 32'hFFFFFFEE);
         check(5'd21, 32'h00000004);
-        
+        check(5'd22, 32'hFFFFFFE7);
+        check(5'd23, 32'h0000000C);
+        check(5'd24, 32'hFFFFFFED);
+        check(5'd25, 32'h00000013);
+        check(5'd26, 32'h00000001);
+        check(5'd27, 32'h00000000);
+        check(5'd28, 32'hFFFFFEC0);
+        check(5'd29, 32'h0FFFFFFE);
+        check(5'd30, 32'hFFFFFFFE);
+
         if (errors == 0) $display("PASSED");
         else $display("%d ERRORS FOUND", errors);
         $finish;
