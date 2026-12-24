@@ -7,7 +7,9 @@ module control(
     output reg reg_write,
     output reg alu_src,
     output reg [2:0] imm_src,
-    output reg [3:0] alu_op);
+    output reg [3:0] alu_op,
+    output reg mem_write,
+    output reg mem_to_reg);
 
     localparam ALU_ADD = 4'd0;
     localparam ALU_SUB = 4'd1;
@@ -20,15 +22,19 @@ module control(
     localparam ALU_SLT = 4'd8;
     localparam ALU_SLTU = 4'd9;
 
-    localparam OP_REG = 7'b0110011;   // add, sub, and, or...
-    localparam OP_IMM = 7'b0010011;   // addi, andi, ori...
+    localparam OP_REG = 7'b0110011;
+    localparam OP_IMM = 7'b0010011;
+    localparam OP_LOAD = 7'b0000011;
+    localparam OP_STORE = 7'b0100011;
 
     always @(*) begin
         // safe values first
         reg_write = 0;
-        alu_src   = 0;
-        imm_src   = 0;
-        alu_op    = 0;
+        alu_src = 0;
+        imm_src = 0;
+        alu_op = 0;
+        mem_write = 0;
+        mem_to_reg = 0;
 
         case (opcode)
             OP_REG: begin
@@ -61,6 +67,20 @@ module control(
                     3'b111: alu_op = ALU_AND;
                 endcase 
             end
+            OP_LOAD: begin
+                reg_write = 1;
+                alu_src = 1;
+                imm_src = 3'd0;
+                alu_op = ALU_ADD;
+                mem_to_reg = 1;
+            end
+            OP_STORE: begin
+                alu_src = 1;
+                imm_src = 3'd1;
+                alu_op = ALU_ADD;
+                mem_write = 1;
+            end
+
         endcase
     end
 endmodule

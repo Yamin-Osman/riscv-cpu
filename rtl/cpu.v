@@ -22,20 +22,32 @@ module cpu(input clk, input reset);
     wire alu_src;
     wire [2:0] imm_src;
     wire [3:0] alu_op;
+    wire mem_to_reg;
+    wire mem_write;
 
     // data wires
     wire [31:0] rd1;
     wire [31:0] rd2;
     wire [31:0] imm;
     wire [31:0] alu_out;
+    wire [31:0] rdata;
 
-    control control_unit(.opcode(opcode), .funct3(funct3), .funct7(funct7), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op));
-
-    regfile regfile_unit(.clk(clk), .we(reg_write), .wd(alu_out), .rs1(rs1), .rs2(rs2), .rd(rd), .rd1(rd1), .rd2(rd2));
-
+    control control_unit(.opcode(opcode), .funct3(funct3), .funct7(funct7), .reg_write(reg_write), .alu_src(alu_src), .imm_src(imm_src), .alu_op(alu_op), .mem_write(mem_write), .mem_to_reg(mem_to_reg));
+    
     immgen immgen_unit(.instr(instr), .imm_src(imm_src), .imm(imm));
 
     wire [31:0]alu_b = alu_src ? imm : rd2;
+    wire [31:0]result = mem_to_reg ? rdata : alu_out;
 
     alu alu_unit(.alu_op(alu_op), .a(rd1), .b(alu_b), .out(alu_out));
+
+    dmem dmem_unit(.clk(clk), .we(mem_write), .addr(alu_out), .wdata(rd2), .rdata(rdata));
+
+    regfile regfile_unit(.clk(clk), .we(reg_write), .wd(result), .rs1(rs1), .rs2(rs2), .rd(rd), .rd1(rd1), .rd2(rd2));
+
+    
+
+    
+
+    
 endmodule
