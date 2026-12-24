@@ -44,7 +44,7 @@ module cpu(input clk, input reset);
 
     alu alu_unit(.alu_op(alu_op), .a(rd1), .b(alu_b), .out(alu_out));
 
-    dmem dmem_unit(.clk(clk), .we(mem_write), .addr(alu_out), .wdata(rd2), .rdata(rdata));
+    dmem dmem_unit(.clk(clk), .we(mem_write), .funct3(funct3), .addr(alu_out), .wdata(rd2), .rdata(rdata));
 
     regfile regfile_unit(.clk(clk), .we(reg_write), .wd(result), .rs1(rs1), .rs2(rs2), .rd(rd), .rd1(rd1), .rd2(rd2));
 

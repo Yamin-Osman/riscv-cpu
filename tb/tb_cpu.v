@@ -17,11 +17,22 @@ module tb();
     end
     endtask
 
+    task check_mem(input [7:0] slot, input [31:0] expected);
+    begin
+        if (tub.dmem_unit.mem[slot] !== expected) begin
+            $display("FAIL, SLOT = %0d, GOT = %h, EXPECTED = %h", slot, tub.dmem_unit.mem[slot], expected);
+            errors = errors + 1;
+        end
+    end
+    endtask
+
+
+
     initial begin
         reset = 1;
         @(negedge clk);
         reset = 0;
-        repeat (32) @(negedge clk);
+        repeat (36) @(negedge clk);
         check(4'h6, 20);
         check(4'h7, 22);
         check(4'h5, 42);
@@ -49,6 +60,8 @@ module tb();
         check(5'd3, 32'd42);
         check(5'd4, 32'hFFFFFFEC);
         check(5'd9, 32'h11111111);
+        check(5'd31, 32'hFFFFFFEC);      // lb after sb
+        check_mem(8'd12, 32'h002AEC22);
 
         if (errors == 0) $display("PASSED");
         else $display("%d ERRORS FOUND", errors);

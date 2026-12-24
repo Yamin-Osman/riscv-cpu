@@ -9,7 +9,7 @@ module tb();
     wire [31:0]rdata;
     integer errors = 0;
 
-    dmem tub(.clk(clk), .we(we), .addr(addr), .wdata(wdata), .rdata(rdata));
+    dmem tub(.clk(clk), .we(we), .funct3(3'b010), .addr(addr), .wdata(wdata), .rdata(rdata));
 
     task check(input [31:0]a, input enable, input [31:0]w, input [31:0]expected);
         begin
