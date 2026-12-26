@@ -10,7 +10,12 @@ module control(
     output reg [3:0] alu_op,
     output reg mem_write,
     output reg mem_to_reg,
-    output reg is_branch);
+    output reg is_branch,
+    output reg is_jump,
+    output reg is_jalr,
+    output reg is_lui,
+    output reg is_auipc,
+    output reg is_halt);
 
     localparam ALU_ADD = 4'd0;
     localparam ALU_SUB = 4'd1;
@@ -28,6 +33,11 @@ module control(
     localparam OP_LOAD = 7'b0000011;
     localparam OP_STORE = 7'b0100011;
     localparam OP_BRANCH = 7'b1100011;
+    localparam OP_JAL = 7'b1101111;
+    localparam OP_JALR = 7'b1100111;
+    localparam OP_LUI = 7'b0110111;
+    localparam OP_AUIPC = 7'b0010111;
+    localparam OP_SYSTEM = 7'b1110011;
 
     always @(*) begin
         // safe values first
@@ -38,6 +48,11 @@ module control(
         mem_write = 0;
         mem_to_reg = 0;
         is_branch = 0;
+        is_jump = 0;
+        is_jalr = 0;
+        is_lui = 0;
+        is_auipc = 0;
+        is_halt = 0;
 
 
         case (opcode)
@@ -85,9 +100,33 @@ module control(
                 mem_write = 1;
             end
             OP_BRANCH: begin
-            is_branch = 1;
-            imm_src = 3'd2;
+                is_branch = 1;
+                imm_src = 3'd2;
             end
+            OP_JAL: begin
+                is_jump = 1;
+                reg_write = 1;
+                imm_src = 3'd4;
+            end
+            OP_JALR: begin
+                is_jump = 1;
+                is_jalr = 1;
+                reg_write = 1;
+                alu_src = 1;
+                alu_op = ALU_ADD;
+                imm_src = 3'd0;
+            end
+            OP_LUI: begin
+                is_lui = 1;
+                reg_write = 1;
+                imm_src = 3'd3;
+            end
+            OP_AUIPC: begin
+                is_auipc = 1;
+                reg_write = 1;
+                imm_src = 3'd3;
+            end
+            OP_SYSTEM: is_halt = 1;
         endcase
     end
 endmodule

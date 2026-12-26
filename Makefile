@@ -12,6 +12,7 @@ test:
 	iverilog -o sim rtl/branch.v tb/tb_branch.v && vvp sim
 	iverilog -Wall -o sim rtl/cpu.v rtl/control.v rtl/pc.v rtl/imem.v rtl/regfile.v rtl/immgen.v rtl/alu.v rtl/dmem.v rtl/load.v rtl/branch.v tb/tb_cpu.v && vvp sim
 	iverilog -Wall -o sim rtl/cpu.v rtl/control.v rtl/pc.v rtl/imem.v rtl/regfile.v rtl/immgen.v rtl/alu.v rtl/dmem.v rtl/load.v rtl/branch.v tb/tb_loop.v && vvp sim
+	iverilog -Wall -o sim rtl/*.v tb/tb_jump.v && vvp sim
 
 clean:
 	rm -f *.vcd sim
