@@ -60,7 +60,7 @@ module tb();
         check(5'd3, 32'd42);
         check(5'd4, 32'hFFFFFFEC);
         check(5'd9, 32'h11111111);
-        check(5'd31, 32'hFFFFFFEC);      // lb after sb
+        check(5'd31, 32'hFFFFFFEC);
         check_mem(8'd12, 32'h002AEC22);
 
         if (errors == 0) $display("PASSED");

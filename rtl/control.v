@@ -9,7 +9,8 @@ module control(
     output reg [2:0] imm_src,
     output reg [3:0] alu_op,
     output reg mem_write,
-    output reg mem_to_reg);
+    output reg mem_to_reg,
+    output reg is_branch);
 
     localparam ALU_ADD = 4'd0;
     localparam ALU_SUB = 4'd1;
@@ -26,6 +27,7 @@ module control(
     localparam OP_IMM = 7'b0010011;
     localparam OP_LOAD = 7'b0000011;
     localparam OP_STORE = 7'b0100011;
+    localparam OP_BRANCH = 7'b1100011;
 
     always @(*) begin
         // safe values first
@@ -35,6 +37,8 @@ module control(
         alu_op = 0;
         mem_write = 0;
         mem_to_reg = 0;
+        is_branch = 0;
+
 
         case (opcode)
             OP_REG: begin
@@ -80,7 +84,10 @@ module control(
                 alu_op = ALU_ADD;
                 mem_write = 1;
             end
-
+            OP_BRANCH: begin
+            is_branch = 1;
+            imm_src = 3'd2;
+            end
         endcase
     end
 endmodule
